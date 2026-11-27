@@ -1,0 +1,122 @@
+:root {
+  /* Neo-Science Comic / Warm Botanical Atlas Palette */
+  --paper: #fdf8ec;
+  --paper-warm: #f4ebd4;
+  --paper-card: #fffdf7;
+  --ink: #102931;
+  --ink-soft: #2e4c56;
+  --ink-muted: #52707a;
+
+  /* Deep Bio-Teal Stage Backdrop */
+  --stage-deep: #0e2a33;
+  --stage-mid: #163d49;
+  --stage-light: #1e5261;
+
+  /* Organic Biology Accents */
+  --emerald: #16a34a;
+  --emerald-bright: #22c55e;
+  --emerald-pale: #dcfce7;
+  --amber: #f59e0b;
+  --amber-bright: #fbbf24;
+  --amber-pale: #fef3c7;
+  --crimson: #e11d48;
+  --crimson-pale: #ffe4e6;
+  --aqua: #0891b2;
+  --aqua-bright: #06b6d4;
+  --aqua-pale: #cffafe;
+  --terracotta: #ea580c;
+  --terracotta-pale: #ffedd5;
+
+  /* Comic Borders & Hard Ink Shadows */
+  --border-w: 3px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-ink-sm: 3px 3px 0px #102931;
+  --shadow-ink: 5px 5px 0px #102931;
+  --shadow-ink-lg: 8px 8px 0px #102931;
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle warm botanical paper halftone grain */
+body {
+  background-image: radial-gradient(rgba(16, 41, 49, 0.065) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: 0.01em;
+  line-height: 1.18;
+}
+
+p {
+  margin: 0;
+}
+
+/* Animations */
+@keyframes bio-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes bio-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(1.2deg); }
+}
+
+@keyframes bio-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
+  60% { transform: translateX(-5px) rotate(-1deg); }
+  80% { transform: translateX(5px) rotate(1deg); }
+}
+
+@keyframes bio-pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  70% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bio-pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes bio-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,805 @@
+/* =========================================================
+   BİYO-KAOS — Neo-Science Comic 2D Game UI Stylesheet
+   ========================================================= */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- TOP GAME HUD --- */
+.hud-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--stage-deep);
+  color: var(--paper);
+  border-bottom: 4px solid var(--ink);
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--paper);
+  padding: 0;
+  text-align: left;
+}
+
+.hud-logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--amber-bright);
+  border: 2.5px solid var(--paper);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 2px 2px 0px #061419;
+}
+
+.hud-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.version-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: var(--stage-light);
+  color: var(--amber-bright);
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  border: 1.5px solid rgba(253, 248, 236, 0.25);
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--stage-mid);
+  border: 2px solid rgba(253, 248, 236, 0.24);
+  color: var(--paper);
+  padding: 0.28rem 0.65rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hud-chip.amber {
+  color: var(--amber-bright);
+}
+
+.hud-chip.emerald {
+  color: #86efac;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* --- COMIC BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-ink-sm);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--emerald-bright);
+  color: var(--ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #4ade80;
+}
+
+.btn-amber {
+  background: var(--amber-bright);
+  color: var(--ink);
+}
+
+.btn-amber:hover:not(:disabled) {
+  background: #fcd34d;
+}
+
+.btn-crimson {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+.btn-crimson:hover:not(:disabled) {
+  background: #f43f5e;
+}
+
+.btn-aqua {
+  background: var(--aqua-bright);
+  color: var(--ink);
+}
+
+.btn-paper {
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+.btn-paper:hover:not(:disabled) {
+  background: var(--paper-warm);
+}
+
+.btn-dark {
+  background: var(--stage-mid);
+  color: var(--paper);
+  border-color: rgba(253, 248, 236, 0.35);
+  box-shadow: 2px 2px 0px #061419;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--stage-light);
+  box-shadow: 3px 3px 0px #061419;
+}
+
+.btn-sm {
+  font-size: 0.84rem;
+  padding: 0.38rem 0.72rem;
+}
+
+.btn-lg {
+  font-size: 1.14rem;
+  padding: 0.82rem 1.55rem;
+}
+
+/* --- COMIC PANELS --- */
+.comic-panel {
+  background: var(--paper-card);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-ink);
+  padding: 1.25rem;
+}
+
+.comic-panel.warm {
+  background: var(--paper-warm);
+}
+
+.comic-panel.stage {
+  background: var(--stage-deep);
+  color: var(--paper);
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  flex: 1;
+}
+
+/* --- TITLE SCREEN --- */
+.title-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  animation: bio-pop 0.35s ease-out;
+}
+
+.hero-art-frame {
+  position: relative;
+  border: 4px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ink-lg);
+  overflow: hidden;
+  background: var(--stage-deep);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-art-caption {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  background: rgba(16, 41, 49, 0.92);
+  color: var(--paper);
+  border: 2.5px solid var(--amber-bright);
+  border-radius: 11px;
+  padding: 0.46rem 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+}
+
+.title-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.game-h1 {
+  font-size: clamp(2.1rem, 4vw, 2.95rem);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.game-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--terracotta);
+  margin-top: 0.25rem;
+}
+
+.hero-pitch {
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin-top: 0.65rem;
+}
+
+.name-input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.comic-input {
+  flex: 1;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.58rem 0.8rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.comic-input:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px var(--amber-pale);
+}
+
+.cast-strip {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 1rem;
+}
+
+.cast-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-ink-sm);
+  padding: 0.7rem;
+}
+
+.cast-thumb {
+  width: 74px;
+  height: 74px;
+  border-radius: 13px;
+  border: 2.5px solid var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--paper);
+}
+
+.cast-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cast-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.cast-role {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* --- CHARACTER PORTRAIT --- */
+.portrait-frame {
+  position: relative;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: var(--shadow-ink-sm);
+  flex-shrink: 0;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-frame.talking {
+  animation: bio-bob 0.65s ease-in-out infinite;
+}
+
+.portrait-frame.shake {
+  animation: bio-shake 0.42s ease-in-out;
+}
+
+.emotion-tag {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+}
+
+/* --- DIALOGUE / CUTSCENE STAGE --- */
+.cutscene-stage {
+  background: var(--stage-deep);
+  border: 4px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ink-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cutscene-scene-art {
+  min-height: 240px;
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(34, 197, 94, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.14), transparent 55%),
+    var(--stage-deep);
+}
+
+.cutscene-scene-art.twist {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(225, 29, 72, 0.34), transparent 62%),
+    #180c14;
+}
+
+.dialogue-box {
+  background: var(--paper-card);
+  border-top: 4px solid var(--ink);
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.dialogue-speaker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  background: var(--amber-bright);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 0.12rem 0.6rem;
+  margin-bottom: 0.45rem;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.dialogue-speaker.villain {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.dialogue-speaker.sensei {
+  background: var(--emerald-bright);
+  color: var(--ink);
+}
+
+.dialogue-text {
+  font-size: 1.03rem;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 3.1rem;
+}
+
+/* --- EPISODE STEPPER --- */
+.ep-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.stepper-pills {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.step-pill {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--paper-warm);
+  color: var(--ink-muted);
+}
+
+.step-pill.active {
+  background: var(--amber-bright);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.step-pill.done {
+  background: var(--emerald-pale);
+  color: #14532d;
+}
+
+/* --- DOJO STAGE --- */
+.dojo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.dojo-interactive-box {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.osym-trap-box {
+  background: var(--crimson-pale);
+  border: 2.5px solid var(--crimson);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  color: #881337;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+}
+
+.sensei-quote-box {
+  background: var(--emerald-pale);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+/* --- BOSS BATTLE ARENA --- */
+.battle-stage {
+  background: var(--stage-deep);
+  color: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ink-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.battle-arena-top {
+  padding: 1.15rem 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  background:
+    radial-gradient(circle at 75% 35%, rgba(225, 29, 72, 0.22), transparent 55%),
+    radial-gradient(circle at 25% 70%, rgba(8, 145, 178, 0.22), transparent 55%),
+    var(--stage-deep);
+  border-bottom: 4px solid var(--ink);
+}
+
+.hp-bar-outer {
+  height: 18px;
+  background: #07161c;
+  border: 2.5px solid var(--paper);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.hp-bar-fill {
+  height: 100%;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hp-bar-fill.player {
+  background: var(--emerald-bright);
+}
+
+.hp-bar-fill.boss {
+  background: var(--crimson);
+}
+
+.hp-bar-fill.atp {
+  background: var(--amber-bright);
+}
+
+.battle-card-bottom {
+  background: var(--paper-card);
+  color: var(--ink);
+  padding: 1.2rem 1.35rem;
+}
+
+.attack-banner {
+  background: var(--crimson-pale);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.65rem 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.option-btn {
+  text-align: left;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--amber-pale);
+  transform: translate(-1px, -1px);
+}
+
+.option-btn.correct {
+  background: var(--emerald-pale);
+  border-color: var(--emerald);
+}
+
+.option-btn.wrong {
+  background: var(--crimson-pale);
+  border-color: var(--crimson);
+}
+
+.option-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+/* --- WORLD MAP --- */
+.season-tabs {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 1rem;
+}
+
+.episode-card {
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-ink);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.episode-card.playable:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.episode-card.locked {
+  opacity: 0.72;
+  background: var(--paper-warm);
+}
+
+.episode-card.completed {
+  border-color: var(--ink);
+  background: #f7fef9;
+}
+
+.ep-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ep-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: var(--ink);
+  color: var(--amber-bright);
+  padding: 0.18rem 0.55rem;
+  border-radius: 7px;
+}
+
+.ep-unit-chip {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--paper-warm);
+  border: 1.5px solid var(--ink);
+  padding: 0.12rem 0.5rem;
+  border-radius: 7px;
+}
+
+/* --- LAB MINI-GAMES --- */
+.lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-card);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s ease;
+}
+
+.lab-chip:hover {
+  transform: translateY(-2px);
+}
+
+.lab-chip.selected {
+  background: var(--amber-bright);
+}
+
+.slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+
+.slider-control input[type='range'] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 860px) {
+  .title-hero,
+  .dojo-grid,
+  .battle-arena-top,
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art-frame {
+    min-height: 240px;
+  }
+
+  .dialogue-box {
+    flex-direction: column;
+  }
+}

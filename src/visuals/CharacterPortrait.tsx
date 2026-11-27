@@ -1,0 +1,206 @@
+import React from 'react';
+import { CAST } from '../data/cast';
+import type { CharacterId, Emotion } from '../types/game';
+
+const EMOTION_ICON: Record<Emotion, string> = {
+  normal: '',
+  happy: '😄',
+  shocked: '😱',
+  angry: '💢',
+  smug: '😏',
+  sweat: '💦',
+  victory: '✨',
+};
+
+interface CharacterPortraitProps {
+  character: CharacterId;
+  bossArtId?: string;
+  emotion?: Emotion;
+  size?: number;
+  talking?: boolean;
+  shaking?: boolean;
+}
+
+export const BossComicSvg: React.FC<{ artId: string }> = ({ artId }) => {
+  switch (artId) {
+    case 'dr_karbon':
+      return <img src="./art/dr_karbon.jpg" alt="Dr. Karbon-Sıfır" />;
+    case 'omega_mikrobot':
+      return <img src="./art/omega_mikrobot.jpg" alt="OMEGA MİKRO-BOT" />;
+    case 'baron_denaturator':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FEF3C7" />
+          {/* Steam spiky hair */}
+          <path d="M38 56 Q32 22 60 32 Q80 10 100 32 Q128 22 122 56 Z" fill="#F97316" stroke="#102931" strokeWidth="4" />
+          {/* Head */}
+          <circle cx="80" cy="76" r="34" fill="#FDE68A" stroke="#102931" strokeWidth="4" />
+          {/* Thermometer monocle */}
+          <circle cx="95" cy="72" r="12" fill="#FFE4E6" stroke="#E11D48" strokeWidth="3.5" />
+          <circle cx="65" cy="72" r="5" fill="#102931" />
+          <circle cx="95" cy="72" r="5" fill="#E11D48" />
+          {/* Evil grin */}
+          <path d="M62 92 Q80 106 98 90" fill="#FFFFFF" stroke="#102931" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Hair dryer blasting heat */}
+          <rect x="12" y="102" width="44" height="22" rx="8" fill="#E11D48" stroke="#102931" strokeWidth="3.5" />
+          <rect x="20" y="122" width="14" height="22" rx="4" fill="#102931" />
+          <path d="M58 106 L74 100 M58 113 L78 113 M58 120 L74 126" stroke="#EA580C" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Acid spray bottle */}
+          <rect x="112" y="102" width="30" height="40" rx="8" fill="#22C55E" stroke="#102931" strokeWidth="3.5" />
+          <path d="M118 102 L118 90 L134 90" fill="none" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+          <text x="127" y="127" textAnchor="middle" fontSize="12" fontWeight="900" fill="#102931">pH</text>
+        </svg>
+      );
+    case 'grevci_tas':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#E2E8F0" />
+          <polygon points="34,132 24,78 52,32 108,28 138,76 126,132" fill="#94A3B8" stroke="#102931" strokeWidth="4.5" strokeLinejoin="round" />
+          <polygon points="52,32 82,66 24,78" fill="#CBD5E1" stroke="#102931" strokeWidth="2.5" />
+          {/* Angry googly eyes */}
+          <circle cx="62" cy="76" r="11" fill="#FFF" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="98" cy="76" r="11" fill="#FFF" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="65" cy="78" r="4.5" fill="#102931" />
+          <circle cx="95" cy="74" r="4.5" fill="#102931" />
+          <path d="M48 60 L74 68 M112 60 L86 68" stroke="#102931" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M62 106 Q80 96 98 106" fill="none" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+          <rect x="44" y="120" width="72" height="22" rx="6" fill="#F59E0B" stroke="#102931" strokeWidth="3" />
+          <text x="80" y="135" textAnchor="middle" fontSize="11" fontWeight="900" fill="#102931">CANLIYIM!</text>
+        </svg>
+      );
+    case 'hidroliz_korsani':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#CFFAFE" />
+          {/* Water droplet pirate body */}
+          <path d="M80 18 C118 68, 128 100, 118 128 C108 148, 52 148, 42 128 C32 100, 42 68, 80 18 Z" fill="#06B6D4" stroke="#102931" strokeWidth="4.5" />
+          {/* Pirate bandana */}
+          <path d="M50 68 Q80 56 110 68 L114 82 Q80 72 46 82 Z" fill="#E11D48" stroke="#102931" strokeWidth="3.5" />
+          {/* Eye patch + eye */}
+          <circle cx="66" cy="96" r="9" fill="#102931" />
+          <circle cx="96" cy="96" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="96" cy="96" r="4" fill="#102931" />
+          <path d="M64 118 Q80 128 96 116" fill="none" stroke="#102931" strokeWidth="3.5" strokeLinecap="round" />
+          <text x="80" y="54" textAnchor="middle" fontSize="13" fontWeight="900" fill="#FFF">H2O</text>
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFE4E6" />
+          <circle cx="80" cy="80" r="48" fill="#E11D48" stroke="#102931" strokeWidth="4.5" />
+          <circle cx="62" cy="72" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="98" cy="72" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="64" cy="72" r="4" fill="#102931" />
+          <circle cx="96" cy="72" r="4" fill="#102931" />
+          <path d="M50 56 L72 64 M110 56 L88 64" stroke="#102931" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M58 104 L70 96 L80 104 L90 96 L102 104" fill="none" stroke="#FFF" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+  }
+};
+
+const AllyComicSvg: React.FC<{ id: CharacterId }> = ({ id }) => {
+  switch (id) {
+    case 'ribo_zom':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFEDD5" />
+          {/* Twin ribosomes */}
+          <ellipse cx="52" cy="102" rx="28" ry="22" fill="#EA580C" stroke="#102931" strokeWidth="4" />
+          <ellipse cx="52" cy="72" rx="22" ry="18" fill="#FB923C" stroke="#102931" strokeWidth="4" />
+          <path d="M32 62 Q52 40 72 62 Z" fill="#FBBF24" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="45" cy="74" r="4" fill="#102931" />
+          <circle cx="59" cy="74" r="4" fill="#102931" />
+          <ellipse cx="108" cy="102" rx="28" ry="22" fill="#D97706" stroke="#102931" strokeWidth="4" />
+          <ellipse cx="108" cy="72" rx="22" ry="18" fill="#F59E0B" stroke="#102931" strokeWidth="4" />
+          <path d="M88 62 Q108 40 128 62 Z" fill="#22C55E" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="101" cy="74" r="4" fill="#102931" />
+          <circle cx="115" cy="74" r="4" fill="#102931" />
+        </svg>
+      );
+    case 'bezelye_abi':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#DCFCE7" />
+          <circle cx="80" cy="84" r="44" fill="#FACC15" stroke="#102931" strokeWidth="4.5" />
+          {/* Cool sunglasses */}
+          <rect x="46" y="66" width="28" height="16" rx="4" fill="#102931" />
+          <rect x="86" y="66" width="28" height="16" rx="4" fill="#102931" />
+          <line x1="74" y1="74" x2="86" y2="74" stroke="#102931" strokeWidth="4" />
+          <path d="M62 102 Q80 114 98 100" fill="none" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+          <path d="M74 40 Q82 18 102 26 Q90 42 74 40 Z" fill="#22C55E" stroke="#102931" strokeWidth="3" />
+        </svg>
+      );
+    case 'kaptan_lokosit':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFE4E6" />
+          <path d="M80 28 C116 28, 134 56, 128 92 C122 126, 98 136, 80 136 C62 136, 38 126, 32 92 C26 56, 44 28, 80 28 Z" fill="#FFFDF7" stroke="#102931" strokeWidth="4.5" />
+          <path d="M40 62 L120 62 L112 42 L48 42 Z" fill="#E11D48" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="64" cy="82" r="5" fill="#102931" />
+          <circle cx="96" cy="82" r="5" fill="#102931" />
+          <path d="M52 72 L74 78 M108 72 L86 78" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+          <path d="M66 106 L94 106" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'kloro_cicek':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#DCFCE7" />
+          <polygon points="52,140 108,140 116,104 44,104" fill="#EA580C" stroke="#102931" strokeWidth="4" />
+          <line x1="80" y1="104" x2="80" y2="62" stroke="#16A34A" strokeWidth="8" strokeLinecap="round" />
+          <ellipse cx="56" cy="82" rx="18" ry="10" transform="rotate(-24 56 82)" fill="#22C55E" stroke="#102931" strokeWidth="3.5" />
+          <ellipse cx="104" cy="82" rx="18" ry="10" transform="rotate(24 104 82)" fill="#22C55E" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="80" cy="54" r="24" fill="#FACC15" stroke="#102931" strokeWidth="4" />
+          <circle cx="72" cy="52" r="4" fill="#102931" />
+          <circle cx="88" cy="52" r="4" fill="#102931" />
+          <path d="M72 64 Q80 70 88 64" fill="none" stroke="#102931" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FDF8EC" />
+          <circle cx="80" cy="70" r="32" fill="#FDE68A" stroke="#102931" strokeWidth="4" />
+          <rect x="52" y="60" width="22" height="14" rx="5" fill="#CFFAFE" stroke="#102931" strokeWidth="3" />
+          <rect x="86" y="60" width="22" height="14" rx="5" fill="#CFFAFE" stroke="#102931" strokeWidth="3" />
+          <line x1="74" y1="67" x2="86" y2="67" stroke="#102931" strokeWidth="3" />
+          <path d="M68 86 Q80 94 92 86" fill="none" stroke="#102931" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M40 144 C44 114, 116 114, 120 144 Z" fill="#102931" />
+        </svg>
+      );
+  }
+};
+
+export const CharacterPortrait: React.FC<CharacterPortraitProps> = ({
+  character,
+  bossArtId,
+  emotion = 'normal',
+  size = 86,
+  talking = false,
+  shaking = false,
+}) => {
+  const member = CAST[character];
+  const emo = EMOTION_ICON[emotion];
+
+  return (
+    <div
+      className={`portrait-frame ${talking ? 'talking' : ''} ${shaking ? 'shake' : ''}`}
+      style={{ width: size, height: size }}
+    >
+      {character === 'boss' && bossArtId ? (
+        <BossComicSvg artId={bossArtId} />
+      ) : member?.imageUrl ? (
+        <img src={member.imageUrl} alt={member.name} />
+      ) : (
+        <AllyComicSvg id={character} />
+      )}
+      {emo && (
+        <span className="emotion-tag" aria-hidden="true">
+          {emo}
+        </span>
+      )}
+    </div>
+  );
+};
