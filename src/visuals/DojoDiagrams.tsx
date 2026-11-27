@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AudioManager } from '../audio/AudioManager';
 import { DojoDiagramsGrade9 } from './DojoDiagramsGrade9';
+import { DojoDiagramsGrade10 } from './DojoDiagramsGrade10';
 
 interface DojoDiagramProps {
   diagramId: string;
@@ -20,6 +21,16 @@ export const DojoDiagram: React.FC<DojoDiagramProps> = ({ diagramId, onInteract 
     diagramId.startsWith('ep07_')
   ) {
     return <DojoDiagramsGrade9 diagramId={diagramId} onInteract={trigger} />;
+  }
+
+  if (
+    diagramId.startsWith('ep08_') ||
+    diagramId.startsWith('ep09_') ||
+    diagramId.startsWith('ep10_') ||
+    diagramId.startsWith('ep11_') ||
+    diagramId.startsWith('ep12_')
+  ) {
+    return <DojoDiagramsGrade10 diagramId={diagramId} onInteract={trigger} />;
   }
 
   switch (diagramId) {

@@ -148,6 +148,77 @@ export const BossComicSvg: React.FC<{ artId: string }> = ({ artId }) => {
           <path d="M74 122 L42 144 M74 122 L58 148 M86 122 L118 144 M86 122 L102 148" stroke="#102931" strokeWidth="4.5" strokeLinecap="round" />
         </svg>
       );
+    case 'klon_kedi':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FEF3C7" />
+          {[50, 110].map((cx) => (
+            <g key={cx}>
+              <polygon points={`${cx - 24},54 ${cx - 18},28 ${cx - 4},46`} fill="#F59E0B" stroke="#102931" strokeWidth="3.5" />
+              <polygon points={`${cx + 24},54 ${cx + 18},28 ${cx + 4},46`} fill="#F59E0B" stroke="#102931" strokeWidth="3.5" />
+              <circle cx={cx} cy="78" r="28" fill="#FBBF24" stroke="#102931" strokeWidth="4" />
+              <circle cx={cx - 9} cy="74" r="4.5" fill="#102931" />
+              <circle cx={cx + 9} cy="74" r="4.5" fill="#102931" />
+              <path d={`M${cx - 8} 90 Q${cx} 96 ${cx + 8} 90`} fill="none" stroke="#102931" strokeWidth="3" strokeLinecap="round" />
+            </g>
+          ))}
+          <text x="80" y="136" textAnchor="middle" fontSize="13" fontWeight="900" fill="#102931">2n → 2n ×16!</text>
+        </svg>
+      );
+    case 'mitotor':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFE4E6" />
+          <path d="M26 80 C26 42, 68 38, 80 62 C92 38, 134 42, 134 80 C134 118, 92 122, 80 98 C68 122, 26 118, 26 80 Z" fill="#FB7185" stroke="#102931" strokeWidth="4.5" />
+          <circle cx="54" cy="76" r="10" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="106" cy="76" r="10" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="56" cy="76" r="4.5" fill="#102931" />
+          <circle cx="104" cy="76" r="4.5" fill="#102931" />
+          <path d="M44 96 L64 92 M96 92 L116 96" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+          <text x="80" y="142" textAnchor="middle" fontSize="12" fontWeight="900" fill="#881337">KONTROLSÜZ!</text>
+        </svg>
+      );
+    case 'rh_hayalet':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFE4E6" />
+          <circle cx="80" cy="80" r="50" fill="#E11D48" stroke="#102931" strokeWidth="4.5" />
+          <circle cx="80" cy="80" r="28" fill="#BE123C" />
+          <circle cx="64" cy="72" r="8" fill="#FFF" stroke="#102931" strokeWidth="2.5" />
+          <circle cx="96" cy="72" r="8" fill="#FFF" stroke="#102931" strokeWidth="2.5" />
+          <circle cx="64" cy="72" r="3.5" fill="#102931" />
+          <circle cx="96" cy="72" r="3.5" fill="#102931" />
+          <text x="80" y="106" textAnchor="middle" fontSize="15" fontWeight="900" fill="#FBBF24">Anti-D!</text>
+        </svg>
+      );
+    case 'duk_soyagaci':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FDF8EC" />
+          <rect x="44" y="20" width="72" height="24" rx="6" fill="#102931" />
+          <rect x="34" y="42" width="92" height="8" rx="4" fill="#F59E0B" stroke="#102931" strokeWidth="2.5" />
+          <rect x="44" y="54" width="72" height="72" rx="14" fill="#FDE68A" stroke="#102931" strokeWidth="4" />
+          <circle cx="94" cy="80" r="12" fill="#CFFAFE" stroke="#102931" strokeWidth="3" />
+          <circle cx="66" cy="80" r="5" fill="#102931" />
+          <circle cx="94" cy="80" r="4.5" fill="#102931" />
+          <path d="M58 104 Q80 96 102 104" fill="none" stroke="#102931" strokeWidth="4.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'plastik_imparator':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#DCFCE7" />
+          {/* Algae slime crown + plastic monster */}
+          <path d="M24 132 C22 72, 46 34, 80 34 C114 34, 138 72, 136 132 Z" fill="#15803D" stroke="#102931" strokeWidth="4.5" />
+          <polygon points="54,38 62,14 80,28 98,14 106,38" fill="#06B6D4" stroke="#102931" strokeWidth="3" />
+          <circle cx="62" cy="76" r="10" fill="#FBBF24" stroke="#102931" strokeWidth="3" />
+          <circle cx="98" cy="76" r="10" fill="#FBBF24" stroke="#102931" strokeWidth="3" />
+          <circle cx="64" cy="76" r="4.5" fill="#E11D48" />
+          <circle cx="96" cy="76" r="4.5" fill="#E11D48" />
+          <path d="M54 106 L68 98 L80 108 L92 98 L106 106" fill="none" stroke="#FBBF24" strokeWidth="4" strokeLinecap="round" />
+          <text x="80" y="128" textAnchor="middle" fontSize="11" fontWeight="900" fill="#FFF">DDT ×1000</text>
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 160 160" width="100%" height="100%">

@@ -6,8 +6,15 @@ import { ep04 } from './ep04';
 import { ep05 } from './ep05';
 import { ep06 } from './ep06';
 import { ep07 } from './ep07';
+import { ep08 } from './ep08';
+import { ep09 } from './ep09';
+import { ep10 } from './ep10';
+import { ep11 } from './ep11';
+import { ep12 } from './ep12';
 
-export const PLAYABLE_EPISODES: EpisodeData[] = [ep01, ep02, ep03, ep04, ep05, ep06, ep07];
+export const PLAYABLE_EPISODES: EpisodeData[] = [
+  ep01, ep02, ep03, ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12,
+];
 
 export function getEpisodeById(id: number): EpisodeData | undefined {
   return PLAYABLE_EPISODES.find((e) => e.id === id);
