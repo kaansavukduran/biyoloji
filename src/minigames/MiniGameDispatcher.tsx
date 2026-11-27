@@ -6,6 +6,7 @@ import { EcoNetworkEngine } from './EcoNetworkEngine';
 import { HomeostasisMixerEngine } from './HomeostasisMixerEngine';
 import { MicroscopeDetectiveEngine } from './MicroscopeDetectiveEngine';
 import { MoleculeChefEngine } from './MoleculeChefEngine';
+import { PulseRhythmEngine } from './PulseRhythmEngine';
 
 interface Props {
   config: MiniGameConfig;
@@ -27,6 +28,8 @@ export const MiniGameDispatcher: React.FC<Props> = ({ config, onMiss, onComplete
       return <BioTimelineEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
     case 'eco_network':
       return <EcoNetworkEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
+    case 'pulse_rhythm':
+      return <PulseRhythmEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
     default:
       return (
         <section className="comic-panel" style={{ textAlign: 'center', padding: '2rem' }}>

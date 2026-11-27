@@ -11,9 +11,12 @@ import { ep09 } from './ep09';
 import { ep10 } from './ep10';
 import { ep11 } from './ep11';
 import { ep12 } from './ep12';
+import { ep13, ep14, ep15, ep16, ep17 } from './ayt11_part1';
+import { ep18, ep19, ep20, ep21 } from './ayt11_part2';
 
 export const PLAYABLE_EPISODES: EpisodeData[] = [
   ep01, ep02, ep03, ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12,
+  ep13, ep14, ep15, ep16, ep17, ep18, ep19, ep20, ep21,
 ];
 
 export function getEpisodeById(id: number): EpisodeData | undefined {

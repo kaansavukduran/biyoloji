@@ -219,6 +219,58 @@ export const BossComicSvg: React.FC<{ artId: string }> = ({ artId }) => {
           <text x="80" y="128" textAnchor="middle" fontSize="11" fontWeight="900" fill="#FFF">DDT ×1000</text>
         </svg>
       );
+    case 'sinir_hackor':
+    case 'hormon_dj':
+    case 'sarkomer_golemi':
+    case 'mide_sefi':
+    case 'kolesterol_ejderha':
+    case 'co_hayalet':
+    case 'nefron_tikac':
+    case 'menstrual_cark':
+    case 'suksesyon_patronu':
+    case 'dna_bozucu':
+    case 'kod_mutajen':
+    case 'yesil_sabotajci':
+    case 'karanlik_kloroplast':
+    case 'sismonasti':
+    case 'ksilem_kurdu':
+    case 'kuru_kaktus':
+    case 'super_bakteri': {
+      const palette: Record<string, { bg: string; body: string; icon: string; badge: string }> = {
+        sinir_hackor: { bg: '#CFFAFE', body: '#0891B2', icon: '⚡', badge: '+40 mV!' },
+        hormon_dj: { bg: '#FEF3C7', body: '#D97706', icon: '🎛️', badge: 'FEEDBACK!' },
+        sarkomer_golemi: { bg: '#FFE4E6', body: '#BE123C', icon: '🦴', badge: 'A=SABİT!' },
+        mide_sefi: { bg: '#FFEDD5', body: '#EA580C', icon: '🍳', badge: 'pH 2.0' },
+        kolesterol_ejderha: { bg: '#FFE4E6', body: '#E11D48', icon: '❤️‍🔥', badge: 'STARLING' },
+        co_hayalet: { bg: '#E2E8F0', body: '#334155', icon: '💨', badge: 'Hb-CO!' },
+        nefron_tikac: { bg: '#CFFAFE', body: '#0E7490', icon: '💧', badge: 'ADH YOK!' },
+        menstrual_cark: { bg: '#FCE7F3', body: '#DB2777', icon: '⏳', badge: '14. GÜN!' },
+        suksesyon_patronu: { bg: '#DCFCE7', body: '#15803D', icon: '🌲', badge: 'K-LİMİT!' },
+        dna_bozucu: { bg: '#E0F2FE', body: '#0284C7', icon: '🧬', badge: "3'←5'!" },
+        kod_mutajen: { bg: '#FFE4E6', body: '#9F1239', icon: '☢️', badge: 'UAA DUR!' },
+        yesil_sabotajci: { bg: '#DCFCE7', body: '#16A34A', icon: '💚', badge: 'YEŞİL IŞIK' },
+        karanlik_kloroplast: { bg: '#1E293B', body: '#0F172A', icon: '🌑', badge: '0 ATP!' },
+        sismonasti: { bg: '#DCFCE7', body: '#166534', icon: '🪴', badge: 'TURGOR!' },
+        ksilem_kurdu: { bg: '#FFEDD5', body: '#C2410C', icon: '🪱', badge: 'TIKAÇ!' },
+        kuru_kaktus: { bg: '#FEF3C7', body: '#15803D', icon: '🌵', badge: 'STOMA KİLİT' },
+        super_bakteri: { bg: '#FFE4E6', body: '#B91C1C', icon: '🦠', badge: 'DİRENÇLİ!' },
+      };
+      const p = palette[artId];
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill={p.bg} />
+          <polygon points="80,14 134,42 138,108 80,144 22,108 26,42" fill={p.body} stroke="#102931" strokeWidth="4.5" strokeLinejoin="round" />
+          <circle cx="62" cy="64" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="98" cy="64" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="64" cy="64" r="4" fill="#102931" />
+          <circle cx="96" cy="64" r="4" fill="#102931" />
+          <path d="M48 48 L72 56 M112 48 L88 56" stroke="#FBBF24" strokeWidth="4" strokeLinecap="round" />
+          <text x="80" y="102" textAnchor="middle" fontSize="28">{p.icon}</text>
+          <rect x="34" y="114" width="92" height="24" rx="7" fill="#FBBF24" stroke="#102931" strokeWidth="3" />
+          <text x="80" y="130" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#102931">{p.badge}</text>
+        </svg>
+      );
+    }
     default:
       return (
         <svg viewBox="0 0 160 160" width="100%" height="100%">
