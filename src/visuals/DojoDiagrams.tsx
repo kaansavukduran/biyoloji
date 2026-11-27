@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AudioManager } from '../audio/AudioManager';
+import { DojoDiagramsGrade9 } from './DojoDiagramsGrade9';
 
 interface DojoDiagramProps {
   diagramId: string;
@@ -11,6 +12,15 @@ export const DojoDiagram: React.FC<DojoDiagramProps> = ({ diagramId, onInteract 
     AudioManager.playSfx('click');
     onInteract?.();
   };
+
+  if (
+    diagramId.startsWith('ep04_') ||
+    diagramId.startsWith('ep05_') ||
+    diagramId.startsWith('ep06_') ||
+    diagramId.startsWith('ep07_')
+  ) {
+    return <DojoDiagramsGrade9 diagramId={diagramId} onInteract={trigger} />;
+  }
 
   switch (diagramId) {
     case 'ep01_living_scanner':

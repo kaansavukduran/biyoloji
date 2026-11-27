@@ -84,6 +84,70 @@ export const BossComicSvg: React.FC<{ artId: string }> = ({ artId }) => {
           <text x="80" y="54" textAnchor="middle" fontSize="13" fontWeight="900" fill="#FFF">H2O</text>
         </svg>
       );
+    case 'isyanci_lizozom':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFEDD5" />
+          <circle cx="80" cy="82" r="50" fill="#EA580C" stroke="#102931" strokeWidth="4.5" />
+          <circle cx="52" cy="58" r="10" fill="#FDBA74" opacity="0.6" />
+          <circle cx="62" cy="76" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="98" cy="76" r="9" fill="#FFF" stroke="#102931" strokeWidth="3" />
+          <circle cx="64" cy="76" r="4" fill="#102931" />
+          <circle cx="96" cy="76" r="4" fill="#102931" />
+          <path d="M50 62 L74 68 M110 62 L86 68" stroke="#102931" strokeWidth="4" strokeLinecap="round" />
+          <rect x="46" y="106" width="68" height="24" rx="7" fill="#E11D48" stroke="#102931" strokeWidth="3" />
+          <text x="80" y="122" textAnchor="middle" fontSize="11" fontWeight="900" fill="#FFF">OTOLİZ!</text>
+        </svg>
+      );
+    case 'gumrukcu_fosfolipit':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#CFFAFE" />
+          {/* Two wiggly hydrophobic tails */}
+          <path d="M64 96 Q54 118 68 140 M96 96 Q106 118 92 140" fill="none" stroke="#F59E0B" strokeWidth="10" strokeLinecap="round" />
+          {/* Hydrophilic head */}
+          <circle cx="80" cy="68" r="36" fill="#0891B2" stroke="#102931" strokeWidth="4.5" />
+          {/* Customs officer cap */}
+          <path d="M44 46 L116 46 L108 26 L52 26 Z" fill="#102931" />
+          <rect x="38" y="44" width="84" height="8" rx="3" fill="#FBBF24" stroke="#102931" strokeWidth="2.5" />
+          <circle cx="66" cy="68" r="5" fill="#FFF" />
+          <circle cx="94" cy="68" r="5" fill="#FFF" />
+          {/* Big mustache */}
+          <path d="M54 84 Q68 74 80 84 Q92 74 106 84" fill="none" stroke="#102931" strokeWidth="6" strokeLinecap="round" />
+        </svg>
+      );
+    case 'sahte_yarasa':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FEF3C7" />
+          <path d="M16 74 Q42 36 62 74 Q42 108 16 74 Z" fill="#F59E0B" stroke="#102931" strokeWidth="3.5" />
+          <path d="M144 74 Q118 36 98 74 Q118 108 144 74 Z" fill="#F59E0B" stroke="#102931" strokeWidth="3.5" />
+          <circle cx="80" cy="84" r="30" fill="#334155" stroke="#102931" strokeWidth="4" />
+          <polygon points="56,60 66,36 74,56" fill="#334155" stroke="#102931" strokeWidth="3" />
+          <polygon points="104,60 94,36 86,56" fill="#334155" stroke="#102931" strokeWidth="3" />
+          <circle cx="70" cy="80" r="6" fill="#FBBF24" />
+          <circle cx="90" cy="80" r="6" fill="#FBBF24" />
+          <path d="M68 98 L74 92 L80 98 L86 92 L92 98" fill="none" stroke="#FFF" strokeWidth="3" />
+        </svg>
+      );
+    case 'kral_virus':
+      return (
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
+          <rect width="160" height="160" fill="#FFE4E6" />
+          {/* Crown */}
+          <polygon points="58,34 64,16 80,26 96,16 102,34" fill="#FBBF24" stroke="#102931" strokeWidth="3" />
+          {/* Bacteriophage icosahedral head */}
+          <polygon points="80,32 114,52 114,84 80,100 46,84 46,52" fill="#E11D48" stroke="#102931" strokeWidth="4" />
+          <circle cx="67" cy="66" r="7" fill="#FFF" stroke="#102931" strokeWidth="2.5" />
+          <circle cx="93" cy="66" r="7" fill="#FFF" stroke="#102931" strokeWidth="2.5" />
+          <circle cx="68" cy="66" r="3" fill="#102931" />
+          <circle cx="92" cy="66" r="3" fill="#102931" />
+          <path d="M68 84 Q80 78 92 84" fill="none" stroke="#FFF" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Tail + legs */}
+          <rect x="74" y="100" width="12" height="24" fill="#102931" />
+          <path d="M74 122 L42 144 M74 122 L58 148 M86 122 L118 144 M86 122 L102 148" stroke="#102931" strokeWidth="4.5" strokeLinecap="round" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 160 160" width="100%" height="100%">

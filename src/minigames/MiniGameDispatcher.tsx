@@ -1,5 +1,6 @@
 import React from 'react';
 import type { MiniGameConfig } from '../types/game';
+import { BioFlowActionEngine } from './BioFlowActionEngine';
 import { HomeostasisMixerEngine } from './HomeostasisMixerEngine';
 import { MicroscopeDetectiveEngine } from './MicroscopeDetectiveEngine';
 import { MoleculeChefEngine } from './MoleculeChefEngine';
@@ -18,6 +19,8 @@ export const MiniGameDispatcher: React.FC<Props> = ({ config, onMiss, onComplete
       return <MoleculeChefEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
     case 'homeostasis_mixer':
       return <HomeostasisMixerEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
+    case 'bio_flow_action':
+      return <BioFlowActionEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
     default:
       return (
         <section className="comic-panel" style={{ textAlign: 'center', padding: '2rem' }}>
