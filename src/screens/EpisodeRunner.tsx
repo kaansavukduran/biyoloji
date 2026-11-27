@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { AudioManager } from '../audio/AudioManager';
-import { getEpisodeById } from '../data/episodes';
+import { getEpisodeById, PLAYABLE_EPISODES } from '../data/episodes';
 import { BossBattleEngine } from '../engine/BossBattleEngine';
 import { DojoEngine } from '../engine/DojoEngine';
 import { OsymArenaEngine } from '../engine/OsymArenaEngine';
 import { StoryCutsceneEngine } from '../engine/StoryCutsceneEngine';
 import { MiniGameDispatcher } from '../minigames/MiniGameDispatcher';
 import { useGame } from '../state/GameContext';
-import type { ScreenRoute } from '../types/game';
+import type { BossAttack, ScreenRoute } from '../types/game';
 
 type Phase = 'intro' | 'dojo' | 'lab' | 'boss' | 'osym' | 'outro';
 
@@ -32,6 +32,29 @@ export const EpisodeRunner: React.FC<EpisodeRunnerProps> = ({ episodeId, onNavig
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [maxReachedIdx, setMaxReachedIdx] = useState(0);
+
+  // Build adaptive attacks for EP 30 OMEGA MİKRO-BOT from player's actual WeakGenePool!
+  const adaptiveAttacks = useMemo<BossAttack[]>(() => {
+    if (!episode?.boss.isAdaptiveFinal) return [];
+    const weakest = Object.values(save.weakGenes)
+      .sort((a, b) => b.misses - a.misses)
+      .slice(0, 3);
+    const pulled: BossAttack[] = [];
+    for (const wg of weakest) {
+      const srcEp = PLAYABLE_EPISODES.find((e) => e.id === wg.episodeId);
+      const match = srcEp?.boss.attacks.find((a) => a.conceptTag === wg.tag) ?? srcEp?.boss.attacks[0];
+      if (match && !pulled.some((p) => p.id === `adapt_${match.id}`)) {
+        pulled.push({
+          ...match,
+          id: `adapt_${match.id}`,
+          attackName: `🧬 ADAPTİF MUTASYON (Zayıf Genin: ${wg.label})`,
+          bossLine: `Biiip! Epizot ${wg.episodeId}’deki zayıflığından evrimleştim! ${match.bossLine}`,
+          visualEffect: 'omega',
+        });
+      }
+    }
+    return pulled;
+  }, [episode, save.weakGenes]);
 
   useEffect(() => {
     if (phase === 'dojo') AudioManager.playMusic('dojo');
@@ -145,6 +168,7 @@ export const EpisodeRunner: React.FC<EpisodeRunnerProps> = ({ episodeId, onNavig
           key={`boss-${episode.id}`}
           boss={episode.boss}
           playerName={save.playerName}
+          adaptiveAttacks={adaptiveAttacks}
           onRecordMiss={(tag, label) => recordWeakGene(tag, label, episode.id)}
           onRecordMaster={(tag) => masterWeakGene(tag)}
           onVictory={() => advanceTo('osym')}

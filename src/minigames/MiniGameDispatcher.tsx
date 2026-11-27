@@ -3,6 +3,7 @@ import type { MiniGameConfig } from '../types/game';
 import { BioFlowActionEngine } from './BioFlowActionEngine';
 import { BioTimelineEngine } from './BioTimelineEngine';
 import { EcoNetworkEngine } from './EcoNetworkEngine';
+import { EvolutionSandboxEngine } from './EvolutionSandboxEngine';
 import { HomeostasisMixerEngine } from './HomeostasisMixerEngine';
 import { MicroscopeDetectiveEngine } from './MicroscopeDetectiveEngine';
 import { MoleculeChefEngine } from './MoleculeChefEngine';
@@ -30,6 +31,8 @@ export const MiniGameDispatcher: React.FC<Props> = ({ config, onMiss, onComplete
       return <EcoNetworkEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
     case 'pulse_rhythm':
       return <PulseRhythmEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
+    case 'evolution_sandbox':
+      return <EvolutionSandboxEngine config={config} onMiss={onMiss} onComplete={onComplete} />;
     default:
       return (
         <section className="comic-panel" style={{ textAlign: 'center', padding: '2rem' }}>

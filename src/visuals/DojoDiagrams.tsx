@@ -3,6 +3,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { DojoDiagramsGrade9 } from './DojoDiagramsGrade9';
 import { DojoDiagramsGrade10 } from './DojoDiagramsGrade10';
 import { DojoDiagramsGrade11 } from './DojoDiagramsGrade11';
+import { DojoDiagramsGrade12 } from './DojoDiagramsGrade12';
 
 interface DojoDiagramProps {
   diagramId: string;
@@ -36,6 +37,10 @@ export const DojoDiagram: React.FC<DojoDiagramProps> = ({ diagramId, onInteract 
 
   if (/^ep(1[3-9]|2[01])_/.test(diagramId)) {
     return <DojoDiagramsGrade11 diagramId={diagramId} onInteract={trigger} />;
+  }
+
+  if (/^ep(2[2-9]|30)_/.test(diagramId)) {
+    return <DojoDiagramsGrade12 diagramId={diagramId} onInteract={trigger} />;
   }
 
   switch (diagramId) {
