@@ -4,7 +4,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { APP_CODENAME, APP_VERSION, RELEASE_NOTES } from '../config/version';
 import { CAST } from '../data/cast';
 import { PLAYABLE_EPISODES } from '../data/episodes';
-import { useGame } from '../state/GameContext';
+import { useGame } from '../state/useGame';
 import type { ScreenRoute } from '../types/game';
 
 interface TitleScreenProps {

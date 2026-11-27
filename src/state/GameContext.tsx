@@ -1,7 +1,8 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AudioManager } from '../audio/AudioManager';
 import { APP_VERSION } from '../config/version';
 import type { CharacterId, ExamRecord, SaveState } from '../types/game';
+import { GameContext } from './gameStore';
 
 const STORAGE_KEY = 'biyo_kaos_save_v1';
 
@@ -40,28 +41,6 @@ function loadInitialSave(): SaveState {
     return DEFAULT_SAVE;
   }
 }
-
-interface GameContextValue {
-  save: SaveState;
-  setPlayerName: (name: string) => void;
-  toggleSound: () => void;
-  setVolumes: (music: number, sfx: number) => void;
-  toggleFreeExplore: () => void;
-  recordWeakGene: (tag: string, label: string, episodeId: number) => void;
-  masterWeakGene: (tag: string) => void;
-  completeEpisode: (
-    episodeId: number,
-    stars: number,
-    scorePct: number,
-    allyUnlocked?: CharacterId
-  ) => void;
-  recordExamResult: (record: ExamRecord) => void;
-  exportSaveJson: () => string;
-  importSaveJson: (json: string) => boolean;
-  resetSave: () => void;
-}
-
-const GameContext = createContext<GameContextValue | null>(null);
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [save, setSave] = useState<SaveState>(loadInitialSave);
@@ -226,9 +205,3 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     </GameContext.Provider>
   );
 };
-
-export function useGame(): GameContextValue {
-  const ctx = useContext(GameContext);
-  if (!ctx) throw new Error('useGame must be used inside GameProvider');
-  return ctx;
-}

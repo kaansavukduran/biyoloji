@@ -7,7 +7,7 @@ import { DojoEngine } from '../engine/DojoEngine';
 import { OsymArenaEngine } from '../engine/OsymArenaEngine';
 import { StoryCutsceneEngine } from '../engine/StoryCutsceneEngine';
 import { MiniGameDispatcher } from '../minigames/MiniGameDispatcher';
-import { useGame } from '../state/GameContext';
+import { useGame } from '../state/useGame';
 import type { BossAttack, ScreenRoute } from '../types/game';
 
 type Phase = 'intro' | 'dojo' | 'lab' | 'boss' | 'osym' | 'outro';

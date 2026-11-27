@@ -631,6 +631,10 @@
   margin-top: 0.85rem;
 }
 
+.options-grid > .option-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .option-btn {
   text-align: left;
   background: var(--paper);

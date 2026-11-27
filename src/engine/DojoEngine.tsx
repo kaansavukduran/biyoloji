@@ -82,7 +82,7 @@ export const DojoEngine: React.FC<DojoEngineProps> = ({ cards, episodeTitle, onC
             <div className="osym-trap-box">
               <AlertTriangle size={20} style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                <div style={{ fontSize: '0.76rem', letterSpacing: '0.03em' }}>⚠️ ÖSYM TUZAĞI ALARMI!</div>
+                <div style={{ fontSize: '0.76rem', letterSpacing: '0.03em' }}>ÖSYM TUZAĞI ALARMI!</div>
                 <div>{card.osymTrap}</div>
               </div>
             </div>

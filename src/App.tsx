@@ -22,7 +22,7 @@ const GameAppShell: React.FC = () => {
         <EpisodeRunner key={route.episodeId} episodeId={route.episodeId} onNavigate={setRoute} />
       )}
       {route.name === 'notebook' && <BioNotebookScreen />}
-      {route.name === 'exam' && <ExamRushScreen />}
+      {route.name === 'exam' && <ExamRushScreen initialMode={route.mode} />}
     </div>
   );
 };

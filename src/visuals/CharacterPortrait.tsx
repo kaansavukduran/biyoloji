@@ -2,14 +2,14 @@ import React from 'react';
 import { CAST } from '../data/cast';
 import type { CharacterId, Emotion } from '../types/game';
 
-const EMOTION_ICON: Record<Emotion, string> = {
-  normal: '',
-  happy: '😄',
-  shocked: '😱',
-  angry: '💢',
-  smug: '😏',
-  sweat: '💦',
-  victory: '✨',
+const EMOTION_ICON: Record<Emotion, { text: string; bg: string; color: string }> = {
+  normal: { text: '', bg: '', color: '' },
+  happy: { text: '★', bg: '#DCFCE7', color: '#14532D' },
+  shocked: { text: '?!', bg: '#FFE4E6', color: '#9F1239' },
+  angry: { text: '!!', bg: '#E11D48', color: '#FFFFFF' },
+  smug: { text: '⚡', bg: '#FEF3C7', color: '#92400E' },
+  sweat: { text: '💧', bg: '#CFFAFE', color: '#0E7490' },
+  victory: { text: '✦', bg: '#FBBF24', color: '#102931' },
 };
 
 interface CharacterPortraitProps {
@@ -383,9 +383,19 @@ export const CharacterPortrait: React.FC<CharacterPortraitProps> = ({
       ) : (
         <AllyComicSvg id={character} />
       )}
-      {emo && (
-        <span className="emotion-tag" aria-hidden="true">
-          {emo}
+      {emo.text && (
+        <span
+          className="emotion-tag"
+          aria-hidden="true"
+          style={{
+            background: emo.bg,
+            color: emo.color,
+            fontFamily: 'var(--font-display)',
+            fontWeight: 900,
+            fontSize: '0.74rem',
+          }}
+        >
+          {emo.text}
         </span>
       )}
     </div>

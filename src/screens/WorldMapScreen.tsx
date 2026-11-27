@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Lock, Play, Star, Unlock } from 'lucide-react';
+import { AlertTriangle, Lock, Play, Star, Unlock } from 'lucide-react';
 import { AudioManager } from '../audio/AudioManager';
 import { FULL_CURRICULUM_ROADMAP, getEpisodeById, PLAYABLE_EPISODES } from '../data/episodes';
-import { useGame } from '../state/GameContext';
+import { useGame } from '../state/useGame';
 import type { ScreenRoute } from '../types/game';
 
 interface WorldMapScreenProps {
@@ -23,13 +23,27 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
 
   const slots = FULL_CURRICULUM_ROADMAP.filter((s) => s.season === season);
   const completedInSeason = slots.filter((s) => Boolean(save.completedEpisodes[s.id])).length;
-  const playableInSeason = slots.filter((s) => Boolean(getEpisodeById(s.id))).length;
+  const weakGenesPending = Object.values(save.weakGenes).filter((w) => w.misses > w.mastered);
 
   const isEpisodeUnlocked = (id: number) => {
     if (!getEpisodeById(id)) return false;
     if (save.freeExploreMode || id === 1) return true;
     return Boolean(save.completedEpisodes[id - 1]);
   };
+
+  // Compute node positions for the interactive 2D SVG map path
+  const mapNodes = slots.map((slot, i) => {
+    const cols = season === 'TYT' ? 6 : 6;
+    const row = Math.floor(i / cols);
+    const colInRow = i % cols;
+    // Serpentine path (left-to-right on even rows, right-to-left on odd rows!)
+    const col = row % 2 === 0 ? colInRow : cols - 1 - colInRow;
+    const x = 75 + col * 145;
+    const y = season === 'TYT' ? 54 + row * 82 : 42 + row * 68;
+    return { slot, x, y };
+  });
+
+  const svgHeight = season === 'TYT' ? 175 : 225;
 
   return (
     <main className="main-container">
@@ -69,37 +83,158 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
           }}
         >
           {save.freeExploreMode ? <Unlock size={15} /> : <Lock size={15} />}
-          Serbest Keşif: {save.freeExploreMode ? 'AÇIK' : 'KAPALI'}
+          Serbest Keşif: {save.freeExploreMode ? 'AÇIK (30/30 Açık)' : 'KAPALI (Kronolojik)'}
         </button>
       </div>
 
-      {/* Season Banner */}
-      <section className="comic-panel stage" style={{ marginBottom: '1.15rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.8rem' }}>
-        <div>
-          <h1 style={{ fontSize: '1.6rem', color: '#FBBF24' }}>
-            {season === 'TYT'
-              ? '🏝️ TYT ADASI — Temel Biyoloji & İlk Büyük İfşa'
-              : '🗼 AYT KULESİ — İnsan Fizyolojisi, DNA, Enerji & Büyük Final'}
-          </h1>
-          <p style={{ fontSize: '0.9rem', color: '#CBD5E1', marginTop: 4 }}>
-            {season === 'TYT'
-              ? '9 ve 10. sınıfın 6 ünitesi kronolojik sırada! Her ünitenin sonunda efsane bir Ünite Boss’u bekliyor.'
-              : '11 ve 12. sınıfın 6 dev ünitesi! İnsan bedenine Biyo-Dalış yap, DNA’yı kurtar ve OMEGA MİKRO-BOT’la yüzleş!'}
-          </p>
-        </div>
-        <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.86rem' }}>
-          <div style={{ color: '#86EFAC', fontWeight: 700 }}>
-            Tamamlanan: {completedInSeason} / {slots.length}
+      {/* Mutant Ambush Spaced-Repetition Banner when Weak Genes exist */}
+      {weakGenesPending.length > 0 && (
+        <div
+          style={{
+            marginBottom: '1rem',
+            padding: '0.75rem 1rem',
+            borderRadius: 14,
+            border: '3px solid var(--ink)',
+            background: 'var(--crimson-pale)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.8rem',
+            flexWrap: 'wrap',
+            boxShadow: 'var(--shadow-ink-sm)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontWeight: 700, fontSize: '0.9rem', color: '#881337' }}>
+            <AlertTriangle size={20} />
+            <span>
+              <strong>⚠️ MUTANT PUSU ALARMI!</strong> Zayıf Gen Havuzunda telafi edilmemiş{' '}
+              <strong>{weakGenesPending.length} konu</strong> bekliyor!
+            </span>
           </div>
-          <div style={{ color: '#FCD34D', fontSize: '0.78rem' }}>
-            Bu sürümde oynanabilir: {playableInSeason} / {slots.length} (Toplam {PLAYABLE_EPISODES.length}/30)
+          <button
+            type="button"
+            className="btn btn-crimson btn-sm"
+            onClick={() => {
+              AudioManager.playSfx('gong');
+              onNavigate({ name: 'exam', mode: 'WEAK' });
+            }}
+          >
+            🧬 Zayıf Genleri Temizle!
+          </button>
+        </div>
+      )}
+
+      {/* Interactive 2D Illustrated SVG Journey Map */}
+      <section className="comic-panel stage" style={{ marginBottom: '1.15rem', padding: '1rem 1.2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.65rem' }}>
+          <div>
+            <h1 style={{ fontSize: '1.5rem', color: '#FBBF24' }}>
+              {season === 'TYT'
+                ? '🏝️ TYT ADASI — Temel Biyoloji & Plot Twist 1'
+                : '🗼 AYT KULESİ — İnsan Fizyolojisi, DNA, Enerji, Bitki & Büyük Final'}
+            </h1>
+            <p style={{ fontSize: '0.84rem', color: '#CBD5E1', marginTop: 2 }}>
+              Haritadaki açık herhangi bir düğüme tıklayarak doğrudan o epizoda ışınlanabilirsin!
+            </p>
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.84rem', textAlign: 'right' }}>
+            <div style={{ color: '#86EFAC', fontWeight: 700 }}>
+              Bu Sezon: {completedInSeason} / {slots.length} Tamamlandı
+            </div>
+            <div style={{ color: '#FCD34D', fontSize: '0.76rem' }}>
+              Tüm Müfredat: {PLAYABLE_EPISODES.length} / 30 Epizot Oynanabilir
+            </div>
           </div>
         </div>
+
+        <svg
+          viewBox={`0 0 880 ${svgHeight}`}
+          width="100%"
+          style={{
+            background: season === 'TYT' ? '#123A42' : '#18283B',
+            borderRadius: 14,
+            border: '2.5px solid rgba(253,248,236,0.28)',
+            display: 'block',
+          }}
+        >
+          {/* Decorative island/tower silhouette */}
+          {season === 'TYT' ? (
+            <ellipse cx="440" cy="94" rx="400" ry="70" fill="#164E3B" opacity="0.45" />
+          ) : (
+            <rect x="40" y="14" width="800" height="196" rx="22" fill="#1E3A5F" opacity="0.4" />
+          )}
+
+          {/* Connecting journey path */}
+          <polyline
+            points={mapNodes.map((n) => `${n.x},${n.y}`).join(' ')}
+            fill="none"
+            stroke="#FBBF24"
+            strokeWidth="5"
+            strokeDasharray="10 7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.72"
+          />
+
+          {/* Interactive Episode Nodes */}
+          {mapNodes.map(({ slot, x, y }) => {
+            const unlocked = isEpisodeUnlocked(slot.id);
+            const prog = save.completedEpisodes[slot.id];
+            const fill = prog
+              ? '#22C55E'
+              : slot.isPlotTwist
+                ? '#E11D48'
+                : unlocked
+                  ? '#FBBF24'
+                  : '#334155';
+            return (
+              <g
+                key={slot.id}
+                style={{ cursor: unlocked ? 'pointer' : 'not-allowed' }}
+                onClick={() => {
+                  if (unlocked) {
+                    AudioManager.playSfx('click');
+                    onNavigate({ name: 'episode', episodeId: slot.id });
+                  }
+                }}
+              >
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={slot.isPlotTwist ? 22 : 18}
+                  fill={fill}
+                  stroke="#FDF8EC"
+                  strokeWidth="3"
+                />
+                <text
+                  x={x}
+                  y={y + 4}
+                  textAnchor="middle"
+                  fontSize="11.5"
+                  fontWeight="900"
+                  fill={prog || unlocked ? '#102931' : '#94A3B8'}
+                >
+                  {slot.id}
+                </text>
+                <text
+                  x={x}
+                  y={y + 32}
+                  textAnchor="middle"
+                  fontSize="9"
+                  fontWeight="700"
+                  fill="#FDF8EC"
+                >
+                  {slot.isPlotTwist ? `⚡TWIST ${slot.isPlotTwist}` : `Ü${slot.unitNumber}`}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
       </section>
 
+      {/* Detailed Episode Cards */}
       <div className="map-grid">
         {slots.map((slot) => {
-          const playable = Boolean(getEpisodeById(slot.id));
           const unlocked = isEpisodeUnlocked(slot.id);
           const prog = save.completedEpisodes[slot.id];
 
@@ -116,11 +251,11 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
                   </span>
                 </div>
 
-                <h2 style={{ fontSize: '1.16rem', marginTop: '0.55rem' }}>{slot.absurdTitle}</h2>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--aqua)', marginTop: 2 }}>
+                <h2 style={{ fontSize: '1.14rem', marginTop: '0.5rem' }}>{slot.absurdTitle}</h2>
+                <div style={{ fontSize: '0.83rem', fontWeight: 700, color: 'var(--aqua)', marginTop: 2 }}>
                   {slot.curriculumTitle}
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--ink-soft)', marginTop: 6 }}>
+                <div style={{ fontSize: '0.79rem', color: 'var(--ink-soft)', marginTop: 6 }}>
                   Boss: <strong>{slot.bossName}</strong>
                 </div>
 
@@ -155,32 +290,26 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
                   ))}
                 </div>
 
-                {playable ? (
-                  <button
-                    id={`btn-play-ep-${slot.id}`}
-                    type="button"
-                    className={`btn btn-sm ${unlocked ? (prog ? 'btn-amber' : 'btn-primary') : 'btn-paper'}`}
-                    disabled={!unlocked}
-                    onClick={() => {
-                      AudioManager.playSfx('click');
-                      onNavigate({ name: 'episode', episodeId: slot.id });
-                    }}
-                  >
-                    {unlocked ? (
-                      <>
-                        <Play size={14} fill="#102931" /> {prog ? 'Tekrar Oyna' : 'Başla'}
-                      </>
-                    ) : (
-                      <>
-                        <Lock size={14} /> Önceki Bölümü Bitir
-                      </>
-                    )}
-                  </button>
-                ) : (
-                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--ink-muted)' }}>
-                    🛠️ Sonraki Sürümde!
-                  </span>
-                )}
+                <button
+                  id={`btn-play-ep-${slot.id}`}
+                  type="button"
+                  className={`btn btn-sm ${unlocked ? (prog ? 'btn-amber' : 'btn-primary') : 'btn-paper'}`}
+                  disabled={!unlocked}
+                  onClick={() => {
+                    AudioManager.playSfx('click');
+                    onNavigate({ name: 'episode', episodeId: slot.id });
+                  }}
+                >
+                  {unlocked ? (
+                    <>
+                      <Play size={14} fill="#102931" /> {prog ? 'Tekrar Oyna' : 'Başla'}
+                    </>
+                  ) : (
+                    <>
+                      <Lock size={14} /> Önceki Bölümü Bitir
+                    </>
+                  )}
+                </button>
               </div>
             </article>
           );

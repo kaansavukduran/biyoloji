@@ -1,5 +1,5 @@
-export const APP_VERSION = '0.5.0';
-export const APP_CODENAME = '30/30 Epizot Tam Oyun + PLOT TWIST 2 (OMEGA MİKRO-BOT)!';
+export const APP_VERSION = '1.0.0';
+export const APP_CODENAME = 'Tam Sürüm — 30/30 Epizot, 19/19 YKS Arena & Adaptif Final!';
 
 export interface ReleaseNote {
   version: string;
@@ -9,27 +9,34 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
-    version: '0.5.0',
-    title: 'AYT 12. Sınıf + BÜYÜK FİNAL & PLOT TWIST 2 (30/30 Epizot Tamamlandı!)',
+    version: '1.0.0',
+    title: 'Tam Sürüm v1.0.0 — İnteraktif 2D Harita, YKS 19/19 Boss Rush & Cila',
     highlights: [
-      'TÜM YKS BİYOLOJİ MÜFREDATI %100 OYNANABİLİR! (12 TYT + 18 AYT = 30 Epizot, 12 Ünite, 92+ ÖSYM Sorusu)',
-      '8. ve son mini-oyun motoru: EvolutionSandboxEngine (Nesiller boyu Doğal Seçilim & Antibiyotik Direnci simülatörü)',
-      'EP 22–30 eklendi: Genden Proteine, Enerji Dönüşümleri, Bitki Biyolojisi, Canlılar ve Çevre + Kloro-Çiçek',
-      '🤯 PLOT TWIST 2: MİKRO-BOT ihaneti ve oyuncunun kendi Zayıf Gen Havuzundan dinamik evrimleşen ADAPTİF OMEGA MİKRO-BOT Final Boss’u!',
+      'İnteraktif 2D SVG Yolculuk Haritası (TYT Adası & AYT Kulesi) + haritada Zayıf Gen “Mutant Pusu” uyarıları!',
+      'Gerçek ÖSYM dağılımlı YKS 19/19 Deneme Arenası (6 TYT + 13 AYT + Zayıf Gen Temizliği + kronometre + boş bırakma)',
+      'Biyo-Defter’de arama, TYT/AYT filtresi, “Tüm 30 Epizodun ÖSYM Tuzakları” sınav öncesi özet sekmesi ve JSON kayıt geri yükleme',
+      'Üst HUD’da canlı Müzik & SFX ses mikseri + kod bölünmüş (code-split) hızlı GitHub Pages paketi!',
+    ],
+  },
+  {
+    version: '0.5.0',
+    title: 'AYT 12. Sınıf + Büyük Final & Plot Twist 2 (30/30 Epizot)',
+    highlights: [
+      '8/8 Mini-Oyun Motoru (EvolutionSandbox) + EP 22–30 + Adaptif OMEGA MİKRO-BOT Final Boss’u!',
     ],
   },
   {
     version: '0.4.0',
-    title: 'AYT 11. Sınıf %100 Tamamlandı (EP 13–21) + PulseRhythm Motoru',
+    title: 'AYT 11. Sınıf (EP 13–21) — 8 İnsan Fizyolojisi Boss’u',
     highlights: [
-      '8 İnsan Fizyolojisi Sistem Boss’u, Kaptan Lökosit, Komünite & Popülasyon Ekolojisi!',
+      'PulseRhythmEngine, Kaptan Lökosit, 8 sistem boss’u ve Komünite/Popülasyon Ekolojisi',
     ],
   },
   {
     version: '0.3.0',
-    title: '10. Sınıf TYT Tamamlandı (EP 08–12) + Sezon 1 Finali & Plot Twist 1',
+    title: 'TYT Biyoloji %100 Tamam (EP 08–12) & Plot Twist 1',
     highlights: [
-      'SEZON 1 (TYT BİYOLOJİ) %100 TAMAMLANDI + Sarı Düzgün Abi + Plot Twist 1!',
+      'BioTimeline, EcoNetwork, Sarı Düzgün Abi, Plastik İmparator & Dr. Karbon-Sıfır ifşası',
     ],
   },
 ];
